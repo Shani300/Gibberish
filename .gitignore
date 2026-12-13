@@ -1,0 +1,87 @@
+# ============================================================
+# Gibberish - C# / .NET Framework 4.7.2 WinForms project
+# ============================================================
+
+# --- Build output -------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+[Ll]ogs/
+
+# --- ClickOnce publish output -------------------------------
+publish/
+dist/
+[Pp]ublish/
+*.publish.xml
+*.pubxml
+*.application
+*.deploy
+
+# --- Signing keys & secrets (never commit these) ------------
+# The ClickOnce key (Gibberish_TemporaryKey.pfx) is a private key. Keep it locally only.
+# The project still builds without it: manifest signing is switched on only when the file exists.
+*.pfx
+*.snk
+*.p12
+*.key
+*.pem
+.env
+*.secret
+
+# --- NuGet (packages.config restores into .\packages) -------
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+project.lock.json
+
+# --- Visual Studio ------------------------------------------
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.rsuser
+*.dbmdl
+*.ncb
+*.aps
+ipch/
+*.cache
+*.[Rr]e[Ss]harper
+_ReSharper*/
+*.DotSettings.user
+*.VisualState.xml
+.history/
+
+# --- Other editors / IDEs -----------------------------------
+.idea/
+*.iml
+.vscode/
+
+# --- Tests & coverage ---------------------------------------
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+.coverage/
+
+# --- Diagnostics, temp & OS files ---------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+~$*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
