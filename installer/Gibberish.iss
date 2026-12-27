@@ -1,4 +1,4 @@
-; Gibberish installer - built with Inno Setup 6 (https://jrsoftware.org/isinfo.php)
+﻿; Gibberish installer - built with Inno Setup 6 or 7 (https://jrsoftware.org/isinfo.php)
 ; Build:  installer\build-installer.cmd   (or open this file in the Inno Setup compiler)
 ; NOTE: keep AppVersion in sync with src\Gibberish\Properties\AssemblyInfo.cs.
 
@@ -27,14 +27,19 @@ UninstallDisplayIcon={app}\{#AppExe}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+; Ask for the wizard language at startup (the Windows display language is preselected).
+ShowLanguageDialog=yes
 ; Ask the user to close a running copy instead of failing on a locked file.
 AppMutex=Local\Gibberish.SingleInstance
 CloseApplications=yes
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
-; Hebrew wizard (remove the semicolon if your Inno Setup installation includes Hebrew.isl):
-; Name: "hebrew"; MessagesFile: "compiler:Languages\Hebrew.isl"
+Name: "hebrew"; MessagesFile: "compiler:Languages\Hebrew.isl"
+
+[CustomMessages]
+english.DotNetRequired=Gibberish needs .NET Framework 4.7.2 or newer.%nInstall it from https://dotnet.microsoft.com/download/dotnet-framework and run this setup again.
+hebrew.DotNetRequired=‏Gibberish דורשת ‎.NET Framework 4.7.2 ומעלה.%nיש להתקין מהכתובת https://dotnet.microsoft.com/download/dotnet-framework ולהפעיל שוב את ההתקנה.
 
 [Files]
 Source: "{#BuildDir}\{#AppExe}";                 DestDir: "{app}"; Flags: ignoreversion
@@ -43,7 +48,7 @@ Source: "{#BuildDir}\Gma.System.MouseKeyHook.dll"; DestDir: "{app}"; Flags: igno
 
 [Icons]
 Name: "{group}\{#AppName}";           Filename: "{app}\{#AppExe}"
-Name: "{group}\Uninstall {#AppName}"; Filename: "{uninstallexe}"
+Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
 
 [Registry]
 ; The program manages its own "start with Windows" entry (first run + the checkbox in its window).
@@ -51,7 +56,7 @@ Name: "{group}\Uninstall {#AppName}"; Filename: "{uninstallexe}"
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Gibberish"; Flags: dontcreatekey uninsdeletevalue
 
 [Run]
-Filename: "{app}\{#AppExe}"; Description: "Launch {#AppName}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 // .NET Framework 4.7.2 or newer (Release >= 461808). Built into Windows 10 1803+ and Windows 11.
@@ -67,7 +72,5 @@ function InitializeSetup: Boolean;
 begin
   Result := IsDotNet472Installed;
   if not Result then
-    MsgBox('Gibberish needs .NET Framework 4.7.2 or newer.' + #13#10 +
-           'Install it from https://dotnet.microsoft.com/download/dotnet-framework and run this setup again.',
-           mbError, MB_OK);
+    MsgBox(CustomMessage('DotNetRequired'), mbError, MB_OK);
 end;
